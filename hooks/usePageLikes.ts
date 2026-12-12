@@ -2,140 +2,143 @@
 
 import { useEffect, useState } from "react";
 
-type Snapshot = { count: number; liked: boolean };
-type Controls = { toggle: () => void; retry: () => void };
-const identityKey = "research-home.likes-client.v1";
-let temporaryId: string | undefined;
-
-function identity() {
-  try {
-    const stored = localStorage.getItem(identityKey);
-    if (stored && /^[a-f0-9-]{36}$/.test(stored)) return stored;
-    const id = crypto.randomUUID();
-    localStorage.setItem(identityKey, id);
-    return id;
-  } catch {
-    return temporaryId ??= crypto.randomUUID();
-  }
-}
+type Failure = "network" | "limited" | null;
+type Status = { count: number | null; pending: number; failure: Failure };
+const initial: Status = { count: null, pending: 0, failure: null };
+const batchSize = 12;
 
 function endpoint() {
   if (["localhost", "127.0.0.1"].includes(location.hostname)) return "http://127.0.0.1:8787";
   return process.env.NEXT_PUBLIC_LIKES_URL?.trim().replace(/\/+$/, "");
 }
 
+function restore(key: string): string[] {
+  try {
+    const value: unknown = JSON.parse(sessionStorage.getItem(key) ?? "[]");
+    if (Array.isArray(value)) return value.filter(id => typeof id === "string" &&
+      /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id));
+  } catch { /* The in-memory queue still works when storage is unavailable. */ }
+  return [];
+}
+
 export function usePageLikes(page: string) {
-  const [liked, setLiked] = useState(false);
-  const [count, setCount] = useState<number | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [pending, setPending] = useState(false);
-  const [controls, setControls] = useState<Controls | null>(null);
+  const [status, setStatus] = useState(initial);
+  const [controls, setControls] = useState<{ add: () => void; retry: () => void } | null>(null);
 
   useEffect(() => {
     const base = endpoint();
-    const key = page === "home" ? "research-home.desktop-liked" : "research-home.liked:" + page;
     if (!base) {
-      let local = false;
-      try { local = localStorage.getItem(key) === "true"; } catch { /* session only */ }
-      setLiked(local);
-      setControls({ toggle() {
-        local = !local;
-        setLiked(local);
-        try { localStorage.setItem(key, String(local)); } catch { /* session only */ }
-      }, retry() {} });
+      setStatus({ ...initial, failure: "network" });
       return;
     }
-
-    const client = identity();
     const url = base + "/api/like?page=" + encodeURIComponent(page);
-    let current: Snapshot | undefined;
-    let desired: boolean | undefined;
-    let retryValue: boolean | undefined;
-    let writing = false;
+    const key = "research-home.pending-likes.v2:" + page;
+    const queue = restore(key);
     let active = true;
-    let read: AbortController | undefined;
+    let count: number | null = null;
+    let failure: Failure = null;
+    let reading: AbortController | undefined;
+    let writing = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
     function display() {
-      setLiked(desired ?? current?.liked ?? false);
-      setCount(current?.count ?? null);
+      if (active) setStatus({ count, pending: queue.length, failure });
     }
-    async function request(method: string, signal: AbortSignal) {
+
+    function persist() {
+      try {
+        if (queue.length) sessionStorage.setItem(key, JSON.stringify(queue));
+        else sessionStorage.removeItem(key);
+      } catch { /* Keep retrying in memory. */ }
+    }
+
+    async function request(ids: string[], signal: AbortSignal) {
       const response = await fetch(url, {
-        method, headers: { "X-Like-Client": client }, signal, cache: "no-store", credentials: "omit",
+        method: ids.length ? "POST" : "GET",
+        headers: ids.length ? { "X-Like-Ids": ids.join(",") } : {},
+        signal, cache: "no-store", credentials: "omit", keepalive: ids.length > 0,
       });
       if (!response.ok) throw new Error(String(response.status));
-      const data = await response.json();
-      if (!Number.isSafeInteger(data.count) || data.count < 0 || typeof data.liked !== "boolean") {
-        throw new Error("Invalid like response");
-      }
-      return data as Snapshot;
+      const { count } = await response.json();
+      if (!Number.isSafeInteger(count) || count < 0) throw new Error("Invalid count");
+      return count as number;
     }
-    async function refresh() {
-      if (!active || writing || read || document.hidden) return;
-      const operation = new AbortController();
-      read = operation;
-      const timer = setTimeout(() => operation.abort(), 8000);
-      try {
-        const result = await request("GET", operation.signal);
-        if (!active || writing || read !== operation) return;
-        current = result;
-        if (retryValue === result.liked) retryValue = undefined;
-        setFailed(retryValue !== undefined);
-        display();
-      } catch {
-        if (active && read === operation) setFailed(true);
-      } finally {
-        clearTimeout(timer);
-        if (read === operation) read = undefined;
-      }
-    }
-    // Serialize writes. A rapid toggle may change the desired state mid-request.
-    async function submit(next: boolean) {
-      desired = next;
-      retryValue = undefined;
-      setFailed(false);
-      display();
-      if (writing) return;
+
+    // Keep the IDs until the server confirms them, even if an acknowledgement is lost.
+    async function flush() {
+      clearTimeout(timer);
+      timer = undefined;
+      if (writing || !queue.length) return;
       writing = true;
-      setPending(true);
-      read?.abort();
-      read = undefined;
+      reading?.abort();
+      failure = null;
+      display();
       try {
-        do {
-          const target: boolean = desired;
-          const result = await request(target ? "PUT" : "DELETE", AbortSignal.timeout(10000));
+        while (queue.length) {
+          const batch = queue.slice(0, batchSize);
+          count = await request(batch, AbortSignal.timeout(10000));
           if (!active) return;
-          current = result;
-          if (result.liked !== target) throw new Error("Like not applied");
-        } while (desired !== current.liked);
-      } catch {
-        if (!active) return;
-        retryValue = desired;
-        setFailed(true);
-      } finally {
-        writing = false;
-        desired = undefined;
-        if (active) {
-          setPending(false);
+          queue.splice(0, batch.length);
+          persist();
           display();
         }
+      } catch (error) {
+        failure = error instanceof Error && error.message === "429" ? "limited" : "network";
+        display();
+      } finally {
+        writing = false;
       }
     }
-    setControls({
-      toggle: () => void submit(!(desired ?? current?.liked ?? false)),
-      retry: () => void (retryValue === undefined ? refresh() : submit(retryValue)),
-    });
-    void refresh();
-    const poll = setInterval(refresh, 30000);
-    window.addEventListener("focus", refresh);
-    document.addEventListener("visibilitychange", refresh);
+
+    async function sync() {
+      if (!active || writing || document.hidden) return;
+      if (queue.length) return flush();
+      if (reading) return;
+      const controller = new AbortController();
+      reading = controller;
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      try {
+        const latest = await request([], controller.signal);
+        if (!controller.signal.aborted) {
+          count = latest;
+          failure = null;
+        }
+      } catch {
+        if (!queue.length && !writing) failure = "network";
+      } finally {
+        reading = undefined;
+        clearTimeout(timeout);
+        display();
+      }
+    }
+
+    function add() {
+      queue.push(crypto.randomUUID());
+      persist();
+      display();
+      if (!writing && !timer) timer = setTimeout(flush, 120);
+    }
+
+    setControls({ add, retry: sync });
+    display();
+    void sync();
+    const poll = setInterval(sync, 30000);
+    window.addEventListener("online", sync);
+    window.addEventListener("focus", sync);
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", sync);
     return () => {
       active = false;
       clearInterval(poll);
-      read?.abort();
-      window.removeEventListener("focus", refresh);
-      document.removeEventListener("visibilitychange", refresh);
+      clearTimeout(timer);
+      reading?.abort();
+      if (queue.length && !writing && !failure) void flush();
+      window.removeEventListener("online", sync);
+      window.removeEventListener("focus", sync);
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", sync);
     };
   }, [page]);
 
-  return { liked, count, failed, pending, controls };
+  return { ...status, controls };
 }

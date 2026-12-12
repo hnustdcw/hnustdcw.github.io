@@ -28,7 +28,7 @@ export default async function AboutPage() {
       </div>
       <section className="glass content-card mt-6">
         <h2>关于互动数据</h2>
-        <p>红心按浏览器、按页面计数，点击后可以取消。本站用随机标识区分浏览器，计数服务仅保存与页面关联的标识哈希。清除浏览器数据会重置本机身份。资源收藏和写作草稿仅保存在本机。</p>
+        <p>红心按页面累计，每点一次加一，可以连续点赞。数字代表已收到的赞，不能用来统计人数。每次点击会生成随机编号，网络重试时只计一次。资源收藏和写作草稿仅保存在本机。</p>
       </section>
       <div className="mx-auto mt-6 size-[54px]"><DesktopLike page="about" /></div>
     </ContentPage>

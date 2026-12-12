@@ -70,11 +70,13 @@ flowchart LR
 
 ### 共享点赞
 
-[点赞客户端](hooks/usePageLikes.ts) 为每个浏览器生成一个随机标识。公开站通过构建变量 `NEXT_PUBLIC_LIKES_URL` 访问[计数服务](services/likes/index.ts)。每页一个 SQLite Durable Object，只保存标识与页面名的组合哈希。GET 查询状态，PUT 点赞，DELETE 取消。同一标识重复提交只算一次，清除站点数据或换浏览器会产生新标识。数字表示当前有效点赞数，不能用来统计独立人数。服务失败时可重试，未配置服务的静态副本只展示本机状态。
+[点赞客户端](hooks/usePageLikes.ts) 为每次点击生成随机编号。首页、关于页和每篇文章分开累加，徽章只显示服务端已确认的次数。连点时下方的 +N 表示待确认次数。失败后点击重试会重新发送原编号。刷新时从 sessionStorage 恢复当前标签页未确认的点击。
+
+[计数服务](services/likes/index.ts) 使用每页独立的 SQLite Durable Object。GET 读取总数，POST 每次接收最多 12 个点击编号。唯一主键和插入触发器保证重试不重复计数，保留旧版已入库的赞。服务端只信任实际插入的记录数。此数字是点击总数，不能用作独立访客数。
 
 本地预览单独运行 `npx wrangler@4 dev --cwd services/likes`，使用本机 8787 端口和独立数据库。线上部署用 `npx wrangler@4 deploy --cwd services/likes`。首次部署后在 GitHub Actions 仓库变量中设置 `NEXT_PUBLIC_LIKES_URL` 为 Worker 的 HTTPS 根地址，重新构建主站。无需在前端放置任何密钥。
 
-新增或删除文章时先重新部署 Worker，构建脚本会从文章文件名生成可点赞页面清单。迁移站点域名时还要更新服务端允许的来源。每个来源 IP 每分钟最多提交 40 次写请求。页面在重新获得焦点和可见时刷新，活跃页面每 30 秒同步一次。
+新增或删除文章时先重新部署 Worker，构建脚本会从文章文件名生成可点赞页面清单。迁移站点域名时还要更新服务端允许的来源。每个来源 IP 每分钟最多提交 40 次写请求。连点可以合并为一批。使用独立测试实例运行 `npx wrangler@4 dev --cwd services/likes --port 8791 --persist-to ../../.preview/counter-qa`，另开终端执行 `node --test services/likes/test.mjs`。页面在重新获得焦点和可见时刷新，活跃页面每 30 秒同步一次。
 
 ### 写文章
 

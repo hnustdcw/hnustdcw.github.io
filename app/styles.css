@@ -585,9 +585,21 @@ body:has(.floating-music) .content-page { padding-bottom: calc(110px + env(safe-
 .timeline-entry a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .timeline-entry a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .glass.like-panel { corner-shape: round; display: grid; position: relative; place-items: center; width: 100%; min-height: 54px; border-radius: 50%; color: #ffafc2; }
-.like-panel[aria-pressed="true"] { color: #ef547b; background: #fff0f3e8; }
+.like-panel[data-liked] { color: #ef547b; background: #fff0f3e8; }
 .like-mark { position: relative; display: grid; place-items: center; }
-.like-badge { position: absolute; top: -6px; left: 64%; background: #fff6fa; color: #a13759; box-shadow: 0 2px 9px #94305214; font-size: 12px; white-space: nowrap; border-radius: 18px; padding: 4px 7px; }
+.like-panel { touch-action: manipulation; user-select: none; }
+.like-badge {
+  position: absolute; top: -8px; left: 66%; min-width: 24px; padding: 0 7px;
+  background: #e1e5ec; color: #475569; font: 600 12px/24px var(--font-sans);
+  white-space: nowrap; border-radius: 18px; font-variant-numeric: tabular-nums;
+  transition: background .2s, color .2s;
+}
+.like-panel[data-liked] .like-badge { background: #ce3c66; color: #fff; }
+.like-feedback {
+  position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+  color: #982b53; background: #fff6fa; font-size: 12px; padding: 2px 7px;
+  border-radius: 16px; white-space: nowrap; pointer-events: none;
+}
 .like-burst { position: absolute; pointer-events: none; inset: 0; display: grid; place-items: center; }
 .like-burst i { position: absolute; font: normal .65rem/1 system-ui, sans-serif; }
 
@@ -603,7 +615,8 @@ body:has(.floating-music) .content-page { padding-bottom: calc(110px + env(safe-
   .slot-hat, .slot-beian, .slot-like { align-self: center; min-height: 54px; }
   .slot-hat { width: 54px; order: 2; }
   .slot-like { width: 54px; }
-  .slot-nav, .slot-art, .slot-about, .slot-social { order: -1; }
+  .slot-nav, .slot-art, .slot-about, .slot-social { order: -2; }
+  .slot-writing, .slot-like { order: -1; }
   .nav-items .nav-highlight { display: none; }
   .nav-items .nav-entry a { color: var(--color-muted-text); }
   .nav-entry a:not(:focus-visible) .icon { color: inherit; }
