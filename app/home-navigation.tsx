@@ -14,6 +14,15 @@ const items = [
   { label: "优秀博客", short: "博客", href: "/bloggers/", icon: "web" },
 ];
 
+function NavIcon({ name }: { name: string }) {
+  if (name === "share") return (
+    <svg className="icon icon-share" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m12 2.4 3.1 6.1 6.8 1-4.95 4.8 1.2 6.8L12 18l-6.15 3.1 1.2-6.8L2.1 9.5l6.8-1Z" />
+    </svg>
+  );
+  return <span aria-hidden="true" className={`icon icon-${name}`} />;
+}
+
 export function ContentNavigation({ active }: { active: string }) {
   return (
     <nav className="content-navigation" aria-label="站点导航">
@@ -23,7 +32,7 @@ export function ContentNavigation({ active }: { active: string }) {
       {[...items, { label: "Live2D", short: "Live2D", href: "/live2d/", icon: "live2d" }, { label: "时钟", short: "时钟", href: "/clock/", icon: "clock" }].map(item => (
         <Link key={item.href} href={item.href} title={item.label}
           aria-current={active === item.href ? "page" : undefined}>
-          <span aria-hidden="true" className={`icon icon-${item.icon}`} />
+          <NavIcon name={item.icon} />
           <span>{item.short}</span>
         </Link>
       ))}
@@ -54,7 +63,7 @@ export function HomeNavigation() {
                   transition={{ duration: .22, ease: "easeOut" }} />
               )}
               <Link href={item.href} title={item.label}>
-                <span className={`icon icon-${item.icon}`} aria-hidden="true" /><span className="nav-full">{item.label}</span><span className="nav-short">{item.short}</span>
+                <NavIcon name={item.icon} /><span className="nav-full">{item.label}</span><span className="nav-short">{item.short}</span>
               </Link>
             </div>
           ))}

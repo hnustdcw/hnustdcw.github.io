@@ -61,8 +61,8 @@ flowchart LR
 - [app/content.ts](app/content.ts) 集中维护站名、插画、社区链接和资源。首页手帐插画为本项目生成，文件保存在 [public/mint-research-notebook.webp](public/mint-research-notebook.webp)。
 - [lib/columns.ts](lib/columns.ts) 和 [lib/projects.ts](lib/projects.ts) 分别维护推荐分享和项目。`/share/` 与首页随机推荐共用列表。收藏仅保存在当前浏览器。文章从 `content/articles/` 读取，[lib/posts.ts](lib/posts.ts) 配置文章主题和封面。
 - [app/home-navigation.tsx](app/home-navigation.tsx) 管理侧栏滑动底板和内页导航。[app/desktop-like.tsx](app/desktop-like.tsx) 显示首页、关于页和各篇文章的独立点赞数。
-- [文章归档](app/%28main%29/blog/post-list.tsx) 默认按年分组。周视图从周一开始，卡片视图保留主题筛选。[博客与链接](app/%28main%29/bloggers/page.tsx) 的博客列表可以直接替换，链接标签页复用站点资源。
-- [图片工具](app/%28main%29/image-toolbox/page.tsx) 在浏览器中批量转换并逐张下载 WebP。写作页的「图片压缩」链接可以进入，手机首页的写作入口在右上角设置里。
+- [文章归档](app/%28main%29/blog/post-list.tsx) 默认按年分组。周视图从周一开始，卡片视图保留主题筛选。[博客与链接](app/%28main%29/bloggers/page.tsx) 的博客列表可以直接替换，链接标签页复用站点资源。搜索框支持同时输入多个关键词，切换分类时保留查询。
+- [图片工具](app/%28main%29/image-toolbox/page.tsx) 在浏览器中批量转换 WebP，支持单张下载或打包 ZIP 下载。无法转换的文件会跳过，同名输出自动加序号。写作页的「图片压缩」链接可以进入，手机首页的写作入口在右上角设置里。
 - [Live2D](app/live2d-model.tsx) 使用外部运行库和模型，网络异常时支持重试。首页看板娘在宽度至少 1300 px 且支持精准指针时可通过桌面设置开启。独立的 `/live2d/` 页面不受这个开关影响。公开部署前请核对模型与运行库的分发、托管和使用条款。
 - [注意力演示](app/%28main%29/projects/attention-demo.tsx) 用稳定的 Softmax 将可见键的分数变成权重，再用权重汇聚三个值。外部推理 Demo 可以在项目数据中配置为 `{ type: "embed", title: "演示名称", url: "https://你的公开演示地址" }`。托管服务需要允许网页嵌入。
 - [时钟工具](app/%28main%29/clock/time-tools.tsx) 使用浏览器本地时间显示时钟，用单调时钟计算秒表、计次和倒计时。

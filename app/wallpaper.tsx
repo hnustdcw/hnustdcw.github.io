@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 
 const clouds = [
-  { x: .14, y: 1.26, radius: .42, color: "--cloud-mint", phase: 0 },
-  { x: .55, y: .93, radius: .37, color: "--cloud-yellow", phase: 1.2 },
-  { x: .84, y: .92, radius: .4, color: "--cloud-sage", phase: 2.6 },
+  { x: .12, y: .89, radius: .42, color: "--cloud-mint", phase: 0 },
+  { x: .28, y: .90, radius: .36, color: "--cloud-yellow", phase: 1.2 },
+  { x: .64, y: 1.03, radius: .4, color: "--cloud-sage", phase: 2.6 },
   { x: .24, y: 1.4, radius: .28, color: "--cloud-cyan", phase: 4.1 },
   { x: .63, y: 1.32, radius: .43, color: "--cloud-jade", phase: 5 },
-  { x: .96, y: 1.12, radius: .27, color: "--cloud-aqua", phase: 6 },
+  { x: .85, y: .85, radius: .39, color: "--cloud-aqua", phase: 6 },
 ];
 
 export type WallpaperMode = "canvas" | "gradient";
