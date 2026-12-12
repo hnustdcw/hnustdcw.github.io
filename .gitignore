@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.preview/
+next-env.d.ts
+*.tsbuildinfo
+.env.local
+.env*
+.dev.vars*
+.wrangler/
+services/likes/pages.generated.json

@@ -1,0 +1,15 @@
+{
+  "name": "hnustdcw-research-likes",
+  "main": "index.ts",
+  "compatibility_date": "2025-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": { "command": "node pages.mjs" },
+  "durable_objects": {
+    "bindings": [{ "name": "LIKES", "class_name": "PageLikes" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PageLikes"] }],
+  "ratelimits": [
+    { "name": "WRITES", "namespace_id": "7102301", "simple": { "limit": 40, "period": 60 } }
+  ]
+}

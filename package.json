@@ -1,0 +1,40 @@
+{
+    "name":  "research-home",
+    "version":  "0.1.0",
+    "private":  true,
+    "scripts":  {
+                    "dev":  "next dev --webpack",
+                    "build":  "next build --webpack",
+                    "postbuild":  "node scripts/normalize-static-segments.mjs"
+                },
+    "engines":  {
+                    "node":  "\u003e=20.9.0"
+                },
+    "dependencies":  {
+                         "@uiw/react-md-editor":  "^4.2.6",
+                         "browser-image-compression":  "^2.0.2",
+                         "motion":  "^12.0.0",
+                         "next":  "^16.0.0",
+                         "pixi-live2d-display":  "^0.4.0",
+                         "pixi.js":  "^6.5.10",
+                         "react":  "^19.2.0",
+                         "react-dom":  "^19.2.0",
+                         "react-markdown":  "^10.1.0",
+                         "rehype-sanitize":  "^6.0.0",
+                         "remark-parse":  "^11.0.0",
+                         "sonner":  "^2.0.8",
+                         "unified":  "^11.0.5",
+                         "yaml":  "^2.9.1"
+                     },
+    "devDependencies":  {
+                            "@tailwindcss/postcss":  "^4.0.0",
+                            "@types/node":  "^24.0.0",
+                            "@types/react":  "^19.0.0",
+                            "@types/react-dom":  "^19.0.0",
+                            "tailwindcss":  "^4.0.0",
+                            "typescript":  "^5.9.0"
+                        },
+    "overrides":  {
+                      "magic-string":  "^0.30.21"
+                  }
+}
