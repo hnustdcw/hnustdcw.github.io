@@ -584,10 +584,10 @@ body:has(.floating-music) .content-page { padding-bottom: calc(110px + env(safe-
 .timeline-entry time { flex-shrink: 0; color: var(--color-brand-ink); font-variant-numeric: tabular-nums; }
 .timeline-entry a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .timeline-entry a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.like-panel { display: grid; position: relative; place-items: center; width: 100%; min-height: 54px; border-radius: 50%; color: #ffafc2; }
+.glass.like-panel { corner-shape: round; display: grid; position: relative; place-items: center; width: 100%; min-height: 54px; border-radius: 50%; color: #ffafc2; }
 .like-panel[aria-pressed="true"] { color: #ef547b; background: #fff0f3e8; }
 .like-mark { position: relative; display: grid; place-items: center; }
-.like-badge { position: absolute; top: -6px; left: 64%; background: #fff5f9; color: #a13759; font-size: 12px; white-space: nowrap; border-radius: 18px; padding: 4px 7px; }
+.like-badge { position: absolute; top: -6px; left: 64%; background: #fff6fa; color: #a13759; box-shadow: 0 2px 9px #94305214; font-size: 12px; white-space: nowrap; border-radius: 18px; padding: 4px 7px; }
 .like-burst { position: absolute; pointer-events: none; inset: 0; display: grid; place-items: center; }
 .like-burst i { position: absolute; font: normal .65rem/1 system-ui, sans-serif; }
 

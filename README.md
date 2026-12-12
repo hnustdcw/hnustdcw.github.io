@@ -84,7 +84,7 @@ flowchart LR
 
 ## 本地运行
 
-关于页读取 [content/about.md](content/about.md)。原有资料页地址会跳到关于页，原有资源页地址会跳到推荐分享的资源搜索。若站点有可公开展示的备案号，可以在本地 `.env.local` 或 GitHub Actions 仓库变量中填写 `NEXT_PUBLIC_ICP_FILING_NUMBER` 并重新构建，桌面会显示备案卡。
+首页侧栏头像链接到 [个人资料](app/%28main%29/prof/page.tsx)，根据真实文章及可操作项目生成目录。关于页读取 [content/about.md](content/about.md)。原有资料页地址会跳到关于页，原有资源页地址会跳到推荐分享的资源搜索。若站点有可公开展示的备案号，可以在本地 `.env.local` 或 GitHub Actions 仓库变量中填写 `NEXT_PUBLIC_ICP_FILING_NUMBER` 并重新构建，桌面会显示备案卡。
 
 使用 Node.js 24，在项目目录运行 `npm ci` 和 `npm run dev`。静态构建用 `npm run build`。可以用 `python -m http.server 4173 --bind 127.0.0.1 --directory out` 查看导出的网页。
 

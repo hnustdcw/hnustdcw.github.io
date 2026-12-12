@@ -30,7 +30,7 @@ export const ColumnCard = forwardRef<HTMLElement, Props>(function ColumnCard({ i
       <Link className="flex flex-col gap-3 rounded-xl after:absolute after:inset-0 after:rounded-[inherit]"
         href={item.url} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
         <div className="flex items-center gap-4">
-          <CardCover src={item.cover} title={item.title} />
+          <CardCover src={item.cover} title={item.title} tags={item.tags} />
           <div className="min-w-0">
             <h2 className="text-lg leading-snug font-bold wrap-break-word">{item.title}</h2>
             <p className="mt-1 truncate text-xs text-[var(--color-muted-text)]">{source} {external ? "↗" : "→"}</p>

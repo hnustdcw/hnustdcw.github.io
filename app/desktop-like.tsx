@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
+import { formatNumber } from "../lib/format-number";
 import { usePageLikes } from "../hooks/usePageLikes";
 
 export function DesktopLike({ page }: { page?: string }) {
@@ -18,7 +19,7 @@ export function DesktopLike({ page }: { page?: string }) {
   const action = failed ? "同步失败，点击重试" : liked ? "取消点赞" : "点赞";
   return (
     <motion.button type="button" className="glass like-panel" aria-label={action} disabled={!controls}
-      title={action} aria-busy={pending} aria-pressed={liked} onClick={toggle} whileTap={reduced ? undefined : { scale: .96 }}>
+      title={count === null ? action : `${action} · ${count.toLocaleString("zh-CN")} 赞`} aria-busy={pending} aria-pressed={liked} onClick={toggle} whileTap={reduced ? undefined : { scale: .96 }}>
       <span className="like-mark" aria-hidden="true">
         <motion.span key={burst} initial={false}
           animate={liked && burst && !reduced ? { scale: [.85, 1.23, 1] } : { scale: 1 }}
@@ -35,7 +36,7 @@ export function DesktopLike({ page }: { page?: string }) {
         )}
       </span>
       <span className="like-badge empty:hidden" role="status">
-        {failed ? "重试" : count !== null ? count.toLocaleString("zh-CN") : pending ? "…" : liked ? "已赞" : null}
+        {failed ? "重试" : count !== null ? formatNumber(count) : pending ? "…" : liked ? "已赞" : null}
       </span>
     </motion.button>
   );

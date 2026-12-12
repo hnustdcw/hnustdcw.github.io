@@ -37,10 +37,10 @@ export function HomeNavigation() {
 
   return (
     <nav className="glass desktop-nav" aria-label="首页导航">
-      <a href="#desktop" className="nav-identity" aria-current="page" aria-label={site.name + "桌面"}>
+      <Link href="/prof/" className="nav-identity" aria-label={site.title + " 的个人资料"}>
         <Image src="/images/avatar.webp" alt="" width={40} height={40} className="rounded-full shadow-md" />
         <span>{site.name}</span>
-      </a>
+      </Link>
       <span className="nav-caption">GENERAL</span>
       <LayoutGroup id="desktop-navigation">
         <div className="nav-items">

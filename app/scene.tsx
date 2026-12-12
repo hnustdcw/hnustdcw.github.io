@@ -116,7 +116,7 @@ function Recommendation() {
         <span className="text-xs text-[var(--color-brand-ink)]">推荐分享 →</span>
       </div>
       <div className="mt-2 flex items-center gap-3">
-        <CardCover src={current.cover} title={current.title} compact />
+        <CardCover src={current.cover} title={current.title} tags={current.tags} compact />
         <div className="min-w-0">
           <span className="text-xs text-[var(--color-muted-text)]">{current.tags[0]}</span>
           <h3 className="line-clamp-2 text-sm font-medium leading-tight">{current.title}</h3>
