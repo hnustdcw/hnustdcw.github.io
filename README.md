@@ -1,6 +1,6 @@
 # 研究手记
 
-这个项目是可静态发布的个人桌面。它用 Next.js App Router、React、TypeScript、Tailwind CSS 和 Motion。插画是为本项目生成的笔记本静物图，播放器里的《桌面随想》是为本项目合成的原创短曲。
+这个项目是可静态发布的个人桌面。它用 Next.js App Router、React、TypeScript、Tailwind CSS 和 Motion。插画是为本项目生成的笔记本静物图。公开站的音乐卡播放《Close To You》去人声伴奏，未配置音源时使用项目原创短曲《桌面随想》。
 
 ## 第一阶段 · 首页
 
@@ -36,7 +36,13 @@ flowchart LR
 
 ### 《Close To You》音源配置
 
-确认所选录音可在网站上公开播放后，将音频放进 `public/audio/`。例如，文件名为 `close-to-you.mp3` 时，在本地 `.env.local` 中填写 `NEXT_PUBLIC_CLOSE_TO_YOU_AUTHORIZED_SRC=/audio/close-to-you.mp3`，然后重新运行 `npm run build`。如果使用已经授权的托管音源，也可填写可直接播放的 HTTPS 音频地址。
+当前使用 Carpenters 演唱版本的去人声伴奏，时长约 3 分 41 秒。音频由立体声录音分离得到。使用或分发这份录音前，请单独确认相应授权。
+
+要在本地使用与公开站一致的曲目，在 `.env.local` 中设置下方变量，然后运行 `npm run build`。路径对应 `public/audio/close-to-you-instrumental.mp3`，也可换成可直接播放的授权 HTTPS 音频地址。
+
+```dotenv
+NEXT_PUBLIC_CLOSE_TO_YOU_AUTHORIZED_SRC=/audio/close-to-you-instrumental.mp3
+```
 
 如果权利方提供官方播放器，将生成的 `iframe` 的 HTTPS `src` 填入 `NEXT_PUBLIC_CLOSE_TO_YOU_EMBED_SRC`。用户点开音乐卡后才加载官方播放器，播放和试听权限由平台处理。两个变量同时设置时优先使用授权音频文件。两项都留空时使用《桌面随想》。
 
