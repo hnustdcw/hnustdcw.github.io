@@ -22,7 +22,7 @@ const cardPositions = {
   recommendation: { width: 266, height: 160, x: -107, y: 332 },
   clock: { width: 232, height: 132, x: 332, y: -182 },
   calendar: { width: 350, height: 286, x: 391, y: 63 },
-  music: { width: 293, height: 66, x: 243, y: 275 },
+  music: { width: 293, height: 66, x: 242, y: 275 },
   like: { width: 54, height: 54, x: 123, y: 359 },
   hat: { width: 54, height: 54, x: 201, y: 359 },
   beian: { width: 184, height: 34, x: -90, y: 167 },
@@ -169,7 +169,9 @@ export function DesktopWidget({ id, className, label, children, layout }: {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const reduced = useReducedMotion();
-  const showHover = hovered && canEdit && !editing && !operating;
+  // The player has a dedicated round control. Keep its progress track stationary.
+  const animateCard = canEdit && !editing && !operating && id !== "music";
+  const showHover = hovered && animateCard;
   const target = placements[id] ?? origin;
   const width = canEdit && boardSize && target.width ? Math.min(target.width, boardSize.width) : undefined;
   const height = canEdit && boardSize && target.height ? Math.min(target.height, boardSize.height) : undefined;
@@ -291,7 +293,7 @@ export function DesktopWidget({ id, className, label, children, layout }: {
         className="widget-surface"
         initial={reduced ? false : { opacity: 0, scale: .6 }}
         animate={{ opacity: 1, scale: showHover && !reduced ? 1.05 : 1 }}
-        whileTap={canEdit && !editing && !reduced ? { scale: .95 } : undefined}
+        whileTap={animateCard && !reduced ? { scale: .95 } : undefined}
         transition={{ duration: reduced ? 0 : .36, delay, ease: "easeOut", scale: { duration: editing || reduced ? 0 : entered ? .22 : .36, delay, ease: "easeOut" } }}
         onAnimationComplete={() => setEntered(true)}
       >{children}</motion.div>

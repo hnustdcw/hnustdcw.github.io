@@ -1,6 +1,6 @@
 # 研究手记
 
-这个项目是可静态发布的个人桌面。它用 Next.js App Router、React、TypeScript、Tailwind CSS 和 Motion。插画是为本项目生成的笔记本静物图。公开站的音乐卡播放《Close To You》去人声伴奏，未配置音源时使用项目原创短曲《桌面随想》。
+这个项目是可静态发布的个人桌面。它用 Next.js App Router、React、TypeScript、Tailwind CSS 和 Motion。插画是为本项目生成的笔记本静物图。公开站的音乐卡播放《Close To You》钢琴主旋律版，未配置音源时使用项目原创短曲《桌面随想》。
 
 ## 第一阶段 · 首页
 
@@ -36,12 +36,14 @@ flowchart LR
 
 ### 《Close To You》音源配置
 
-当前使用 Carpenters 演唱版本的去人声伴奏，时长约 3 分 41 秒。音频由立体声录音分离得到。使用或分发这份录音前，请单独确认相应授权。
+当前版本以 Carpenters 的录音分离出的伴奏为基础，加入重新演奏的钢琴主旋律，时长约 3 分 41 秒。原曲作者为 Burt Bacharach 和 Hal David。
 
-要在本地使用与公开站一致的曲目，在 `.env.local` 中设置下方变量，然后运行 `npm run build`。路径对应 `public/audio/close-to-you-instrumental.mp3`，也可换成可直接播放的授权 HTTPS 音频地址。
+钢琴音色来自 Alexander Holm 的 [Salamander Grand Piano](https://github.com/sfzinstruments/SalamanderGrandPiano)，使用 [Tone.js 提供的采样](https://tonejs.github.io/audio/salamander/)，经过调音、滤波、混响和混音。采样采用 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 许可。使用或分发整首曲目需另行确认作品和录音授权。
+
+要在本地使用与公开站一致的曲目，在 `.env.local` 中设置下方变量，然后运行 `npm run build`。路径对应 `public/audio/close-to-you-piano.mp3`，也可换成可直接播放的授权 HTTPS 音频地址。
 
 ```dotenv
-NEXT_PUBLIC_CLOSE_TO_YOU_AUTHORIZED_SRC=/audio/close-to-you-instrumental.mp3
+NEXT_PUBLIC_CLOSE_TO_YOU_AUTHORIZED_SRC=/audio/close-to-you-piano.mp3
 ```
 
 如果权利方提供官方播放器，将生成的 `iframe` 的 HTTPS `src` 填入 `NEXT_PUBLIC_CLOSE_TO_YOU_EMBED_SRC`。用户点开音乐卡后才加载官方播放器，播放和试听权限由平台处理。两个变量同时设置时优先使用授权音频文件。两项都留空时使用《桌面随想》。

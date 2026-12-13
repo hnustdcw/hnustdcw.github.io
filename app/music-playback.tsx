@@ -97,6 +97,9 @@ export function MusicPlaybackProvider({ children }: { children: ReactNode }) {
       {track.kind === "audio" && (
         <audio
           ref={ref} preload={track.preload} src={track.src}
+          onWaiting={({ currentTarget: audio }) => {
+            if (!audio.paused && !audio.ended && !audio.error) setStatus("loading");
+          }}
           onPlaying={({ currentTarget: audio }) => {
             if (audio.paused || audio.ended) return;
             pendingPlay.current = false;
