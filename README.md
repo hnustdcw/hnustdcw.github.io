@@ -2,21 +2,12 @@
 
 [**打开个人桌面**](https://hnustdcw.github.io/) · [技术文章](https://hnustdcw.github.io/blog/) · [注意力权重实验](https://hnustdcw.github.io/projects/attention-explorer/#demo) · [推荐分享](https://hnustdcw.github.io/share/) · [维护指南](docs/maintenance.md)
 
-我是 [hnustdcw](https://github.com/hnustdcw)。我在这里写机器学习笔记，也把公式里的细节做成能在浏览器里验证的小实验。最近我在关注**加密流量异常检测**。
+我是 [hnustdcw](https://github.com/hnustdcw)。我在这里记录机器学习笔记，把公式里容易忽略的细节做成能在浏览器里动手验证的小实验。
 
 <p align="center">
   <a href="docs/desktop.png"><img src="docs/desktop.png" width="75%" alt="桌面首页，左侧是导航，中间是手帐插画和问候卡，右侧是时钟、月历与音乐播放器"></a>
   <a href="docs/mobile.png"><img src="docs/mobile.png" width="21.66%" alt="手机首页，顶部导航下依次是插画、问候、社交入口和最近的文章"></a>
 </p>
-
-## 最近在研究什么
-
-**多台设备同时访问同一台服务器，什么时候值得告警？** 一次正常的软件更新也可能产生这样的流量。在无法读取加密内容的情况下，我想弄清楚以下问题。
-
-- **单条流与跨流关系**　只看一条连接的包长、收发方向和时间间隔，能发现哪些异常？把共享端点的多条连接放在一起看，又能补充什么信息？
-- **正常行为的变化**　服务升级或用户习惯改变后，怎样更新正常行为的基线，既减少误报，又避免把持续的异常当成常态？
-- **跨环境泛化**　如果同一次访问产生的连接同时出现在训练集和测试集中，评估结果会被高估吗？按时间或网络环境划分数据后，结果又会怎样？
-- **误报成本**　在相同的检出率下，面对一天的真实流量，分析人员还要排查多少条误报？
 
 ## 从一个实验开始
 
