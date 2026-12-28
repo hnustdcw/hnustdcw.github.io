@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, MotionConfig } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { DesktopWidget, useDesktopLayout } from "./desktop-layout";
-import { site } from "./content";
+import { research, site } from "./content";
 import { columns } from "../lib/columns";
 import { CardCover } from "../components/CardCover";
 import type { ArticleTeaser } from "./article-format";
@@ -127,10 +127,7 @@ function Recommendation() {
   );
 }
 
-export function ResearchDesktop({ latestArticle, featuredNote }: {
-  latestArticle: ArticleTeaser;
-  featuredNote: ArticleTeaser;
-}) {
+export function ResearchDesktop({ latestArticle }: { latestArticle: ArticleTeaser }) {
   const layout = useDesktopLayout();
   const companion = useCompanion();
   const now = useLocalTime();
@@ -231,7 +228,11 @@ export function ResearchDesktop({ latestArticle, featuredNote }: {
               <div>
                 <span className="greeting">{greeting(now)}，我是 <b className="brand-handle">{site.title}</b></span>
                 <h1 id="welcome-title" className="text-linear">{site.name}</h1>
-                <p>{site.description}</p>
+                <p>
+                  <Link href="/prof/#research" className="research-intro">
+                    我在研究如何更早发现<strong>异常网络流量</strong>。
+                  </Link>
+                </p>
               </div>
             </section>
           </DesktopWidget>
@@ -242,8 +243,8 @@ export function ResearchDesktop({ latestArticle, featuredNote }: {
               <Link href={`/blog/${latestArticle.slug}/`} className="note-card">
                 {latestArticle.cover ? <img className="note-thumb" src={latestArticle.cover} alt="" /> : <span className="note-thumb" aria-hidden="true" />}
                 <span className="note-card-body">
-                  <span className="note-card-title line-clamp-1">{latestArticle.title}</span>
-                  <span className="note-card-summary line-clamp-3">{latestArticle.summary}</span>
+                  <span className="note-card-title line-clamp-2">{latestArticle.title}</span>
+                  <span className="note-card-summary line-clamp-2">{latestArticle.summary}</span>
                   <time dateTime={latestArticle.date}>{latestArticle.date.replaceAll("-", ".")}</time>
                 </span>
               </Link>
@@ -296,14 +297,14 @@ export function ResearchDesktop({ latestArticle, featuredNote }: {
             </DesktopWidget>
           )}
 
-          <DesktopWidget id="timeline" label="时间线" className="slot-timeline" layout={layout}>
-            <section className="glass timeline-panel" id="timeline" aria-labelledby="timeline-title">
-              <h2 id="timeline-title">时间线</h2>
-              <div className="timeline-entry">
-                <time dateTime={featuredNote.date}>{featuredNote.date.replaceAll("-", ".")}</time>
-                <Link href={`/blog/${featuredNote.slug}/`}>整理 Transformer 算法背景笔记</Link>
-              </div>
-            </section>
+          <DesktopWidget id="timeline" label="研究问题" className="slot-timeline" layout={layout}>
+            <Link className="glass timeline-panel" id="timeline" href="/prof/#research">
+              <span className="research-caption">研究问题</span>
+              <span className="timeline-entry">
+                <span>{research.questions[0].title}</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </Link>
           </DesktopWidget>
         </div>
         {!layout.editing && companion.wide && companion.enabled && <Live2DCompanion onHide={companion.toggle} />}

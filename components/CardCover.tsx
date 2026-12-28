@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 const motifs = [
+  { topics: ["数据治理"], tint: "#bdeedf", ink: "#166c64", path: "M9 27V13a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3ZM9 16h22M15 26v-3m5 3v-6m5 6v-4" },
   { topics: ["DB"], tint: "#cbe5ff", ink: "#356a99", path: "M8 11a12 5 0 1 0 24 0a12 5 0 1 0-24 0v18a12 5 0 0 0 24 0V11M8 20a12 5 0 0 0 24 0" },
   { topics: ["OS", "IoT"], tint: "#ffe3ac", ink: "#92572b", path: "M9 9h22v22H9z M15 15h10v10H15z M15 5v4m10-4v4M15 31v4m10-4v4M5 15h4m-4 10h4m22-10h4m-4 10h4" },
   { topics: ["论文", "Track", "学习方法"], tint: "#ffdbd5", ink: "#9e5259", path: "M10 6h15l6 6v22H10z M24 6v7h7M15 18h11m-11 5h11m-11 5h6" },

@@ -11,10 +11,29 @@ const track: MusicTrack = closeToYouSource
     ? { kind: "embed", title: "Close To You", src: closeToYouEmbed }
     : { kind: "audio", title: "桌面随想", src: "/desktop-soundscape.mp3", preload: "metadata" };
 
+// The first question is also the desktop shortcut to the profile.
+export const research = {
+  focus: "网络流量异常检测",
+  questions: [
+    {
+      title: "异常事件从哪一刻开始？",
+      detail: "当数据标签、活动日志和首次确认异常的时间不一致，应该从何时开始计算告警延迟？",
+    },
+    {
+      title: "怎样及早发现异常，同时减少误报？",
+      detail: "每天能处理的误报数量有限，哪些早期信号值得触发告警？",
+    },
+    {
+      title: "换一个网络环境，判断还可靠吗？",
+      detail: "设备、服务和通信习惯发生变化后，哪些特征依然能区分异常流量与正常流量？",
+    },
+  ],
+} as const;
+
 export const site = {
   name: "研究手记",
   title: "hnustdcw",
-  description: "记录机器学习、模型实现和实验过程。",
+  description: `关注${research.focus}，记录机器学习笔记与交互实验。`,
   artwork: "/mint-research-notebook.webp",
   artworkAlt: "薄荷绿桌面上的暖白研究手帐，旁边有铅笔、透明尺和浅黄色棱镜",
   track,

@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 
 const clouds = [
   { x: .12, y: .89, radius: .42, color: "--cloud-mint", phase: 0 },
-  { x: .28, y: .90, radius: .36, color: "--cloud-yellow", phase: 1.2 },
-  { x: .64, y: 1.03, radius: .4, color: "--cloud-sage", phase: 2.6 },
+  { x: .52, y: .9, radius: .37, color: "--cloud-yellow", phase: 1.2 },
+  { x: .83, y: .97, radius: .42, color: "--cloud-sage", phase: 2.6 },
   { x: .24, y: 1.4, radius: .28, color: "--cloud-cyan", phase: 4.1 },
   { x: .63, y: 1.32, radius: .43, color: "--cloud-jade", phase: 5 },
-  { x: .85, y: .85, radius: .39, color: "--cloud-aqua", phase: 6 },
+  { x: .22, y: .93, radius: .39, color: "--cloud-aqua", phase: 6 },
 ];
 
 export type WallpaperMode = "canvas" | "gradient";
@@ -52,8 +52,8 @@ export function Wallpaper({ mode }: { mode?: WallpaperMode }) {
         const y = (cloud.y + Math.cos(seconds * .14 + cloud.phase) * .05) * height;
         const radius = cloud.radius * baseRadius;
         const gradient = context.createRadialGradient(x, y, 0, x, y, radius);
-        gradient.addColorStop(0, `rgb(${cloud.rgb} / .72)`);
-        gradient.addColorStop(.55, `rgb(${cloud.rgb} / .26)`);
+        gradient.addColorStop(0, `rgb(${cloud.rgb} / .56)`);
+        gradient.addColorStop(.55, `rgb(${cloud.rgb} / .22)`);
         gradient.addColorStop(1, `rgb(${cloud.rgb} / 0)`);
         context.fillStyle = gradient;
         context.fillRect(0, 0, width, height);

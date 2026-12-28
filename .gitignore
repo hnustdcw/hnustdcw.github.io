@@ -2,6 +2,7 @@ node_modules/
 .next/
 out/
 .preview/
+/public/audio/*-preview.mp3
 next-env.d.ts
 *.tsbuildinfo
 .env.local
